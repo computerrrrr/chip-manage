@@ -1,0 +1,79 @@
+<view class="container">
+  <form bindsubmit="onSubmit">
+    <view class="card form-section">
+      <view class="section-title">基础信息</view>
+      <view class="form-item">
+        <text class="form-label">产品型号</text>
+        <input class="form-input" name="model" value="{{project.model}}" placeholder="必填" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">芯片代号</text>
+        <input class="form-input" name="code" value="{{project.code}}" placeholder="选填" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">晶圆名称</text>
+        <input class="form-input" name="waferName" value="{{project.waferName}}" placeholder="选填" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">Die Size</text>
+        <input class="form-input" name="dieSize" value="{{project.dieSize}}" placeholder="如 3.2 × 2.8 mm" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">当前阶段</text>
+        <picker class="form-picker" name="currentStagePicker" bindchange="onStageChange" value="{{stageIndex}}" range="{{stages}}" range-key="label">
+          <view class="picker-display">{{stages[stageIndex].label}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="card form-section">
+      <view class="section-title">封装与工艺</view>
+      <view class="form-item">
+        <text class="form-label">封装类型</text>
+        <input class="form-input" name="packageType" value="{{project.packageType}}" placeholder="自由填写" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">P/M 配置</text>
+        <input class="form-input" name="pmConfig" value="{{project.pmConfig}}" placeholder="几P几M" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">互连工艺</text>
+        <input class="form-input" name="interconnect" value="{{project.interconnect}}" placeholder="自由填写" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">键合方式</text>
+        <input class="form-input" name="bonding" value="{{project.bonding}}" placeholder="自由填写" />
+      </view>
+    </view>
+
+    <view class="card form-section">
+      <view class="section-title">市场与商务</view>
+      <view class="form-item">
+        <text class="form-label">竞品型号</text>
+        <input class="form-input" name="competitorModel" value="{{project.competitorModel}}" placeholder="选填" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">竞品厂商</text>
+        <input class="form-input" name="competitorVendor" value="{{project.competitorVendor}}" placeholder="选填" />
+      </view>
+      <view class="form-item form-item-column">
+        <text class="form-label">核心卖点</text>
+        <textarea class="form-textarea" name="sellingPoints" value="{{project.sellingPoints}}" placeholder="多行输入" />
+      </view>
+    </view>
+
+    <view class="card form-section">
+      <view class="section-title">其他</view>
+      <view class="form-item form-item-column">
+        <text class="form-label">备注</text>
+        <textarea class="form-textarea" name="remark" value="{{project.remark}}" placeholder="多行输入" />
+      </view>
+    </view>
+
+    <input name="currentStage" value="{{project.currentStage}}" type="hidden" />
+
+    <view class="btn-submit-area">
+      <button class="btn-primary" formType="submit">保存档案</button>
+    </view>
+  </form>
+</view>

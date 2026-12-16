@@ -1,0 +1,51 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">基础信息</view>
+    <view class="info-row"><text class="label">产品型号:</text> {{project.model}}</view>
+    <view class="info-row"><text class="label">芯片代号:</text> {{project.code || '-'}}</view>
+    <view class="info-row"><text class="label">晶圆名称:</text> {{project.waferName || '-'}}</view>
+    <view class="info-row"><text class="label">Die Size:</text> {{project.dieSize || '-'}}</view>
+    <view class="info-row"><text class="label">当前阶段:</text> {{project.currentStage}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">封装与工艺</view>
+    <view class="info-row"><text class="label">封装类型:</text> {{project.packageType || '-'}}</view>
+    <view class="info-row"><text class="label">P/M 配置:</text> {{project.pmConfig || '-'}}</view>
+    <view class="info-row"><text class="label">互连工艺:</text> {{project.interconnect || '-'}}</view>
+    <view class="info-row"><text class="label">键合方式:</text> {{project.bonding || '-'}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">市场与商务</view>
+    <view class="info-row"><text class="label">竞品型号:</text> {{project.competitorModel || '-'}}</view>
+    <view class="info-row"><text class="label">竞品厂商:</text> {{project.competitorVendor || '-'}}</view>
+    <view class="info-row"><text class="label">核心卖点:</text> {{project.sellingPoints || '-'}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">其他</view>
+    <view class="info-row"><text class="label">备注:</text> {{project.remark || '-'}}</view>
+    <view class="info-row"><text class="label">创建时间:</text> {{project.createdAt}}</view>
+    <view class="info-row"><text class="label">更新时间:</text> {{project.updatedAt}}</view>
+  </view>
+
+  <!-- 占位区域 -->
+  <view class="card placeholder-card">
+    <view class="section-title">阶段进度</view>
+    <view class="empty-state">本轮暂不实现</view>
+  </view>
+  
+  <view class="card placeholder-card">
+    <view class="section-title">准备项与待办</view>
+    <view class="empty-state">本轮暂不实现</view>
+  </view>
+
+  <view class="action-btns">
+    <button class="btn-primary" bindtap="goEdit">编辑档案</button>
+    <button class="btn-danger" bindtap="onDelete">删除</button>
+  </view>
+</view>
+
+
+

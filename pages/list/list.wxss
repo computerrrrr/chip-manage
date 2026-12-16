@@ -1,0 +1,74 @@
+.search-bar {
+  margin-bottom: 20rpx;
+}
+.search-input {
+  background: #fff;
+  height: 70rpx;
+  padding: 0 20rpx;
+  border-radius: 35rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.05);
+}
+.filter-chips {
+  white-space: nowrap;
+  margin-bottom: 20rpx;
+  padding-bottom: 10rpx;
+}
+.chip {
+  display: inline-block;
+  padding: 10rpx 25rpx;
+  background: #fff;
+  border-radius: 30rpx;
+  margin-right: 15rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+.chip.active {
+  background: #1890FF;
+  color: #fff;
+}
+.project-card {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  padding-bottom: 15rpx;
+}
+.model {
+  font-size: 34rpx;
+  font-weight: bold;
+}
+.stage-tag {
+  background: #e6f7ff;
+  color: #1890FF;
+  padding: 5rpx 15rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+}
+.info-row {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+.fab-btn {
+  position: fixed;
+  right: 40rpx;
+  bottom: 120rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: #1890FF;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  /* align-items: center; */
+  justify-content: center;
+  font-size: 60rpx;
+  box-shadow: 0 8rpx 20rpx rgba(24, 144, 255, 0.4);
+}

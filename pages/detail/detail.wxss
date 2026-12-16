@@ -1,0 +1,29 @@
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  border-left: 8rpx solid #1890FF;
+  padding-left: 15rpx;
+}
+.info-row {
+  display: flex;
+  margin-bottom: 15rpx;
+  font-size: 28rpx;
+}
+.label {
+  width: 180rpx;
+  color: #888;
+  flex-shrink: 0;
+}
+.placeholder-card {
+  background: #f9f9f9;
+  border: 1rpx dashed #ddd;
+}
+.action-btns {
+  margin-top: 40rpx;
+  display: flex;
+  gap: 20rpx;
+}
+.action-btns button {
+  flex: 1;
+}

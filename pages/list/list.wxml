@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索型号、代号、晶圆、竞品" bindinput="onSearch" />
+  </view>
+
+  <scroll-view class="filter-chips" scroll-x="true">
+    <view class="chip {{currentFilter === 'all' ? 'active' : ''}}" bindtap="onFilter" data-stage="all">全部</view>
+    <view class="chip {{currentFilter === item.value ? 'active' : ''}}" wx:for="{{stages}}" wx:key="value" bindtap="onFilter" data-stage="{{item.value}}">
+      {{item.value}}
+    </view>
+  </scroll-view>
+
+  <view class="list-content">
+    <view wx:if="{{filteredProjects.length === 0}}" class="empty-state">暂无匹配的项目</view>
+    
+    <view class="project-card" wx:for="{{filteredProjects}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="card-header">
+        <text class="model">{{item.model}}</text>
+        <text class="stage-tag">{{item.currentStage}}</text>
+      </view>
+      <view class="card-body">
+        <view class="info-row">代号: {{item.code || '-'}}</view>
+        <view class="info-row">晶圆: {{item.waferName || '-'}}</view>
+        <view class="info-row">封装: {{item.packageType || '-'}} / {{item.bonding || '-'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="fab-btn" bindtap="goAdd">+</view>
+</view>
+
+

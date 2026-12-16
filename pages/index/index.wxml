@@ -1,0 +1,28 @@
+<view class="container">
+  <view class="card">
+    <view class="stat-header">项目总览</view>
+    <view class="stat-item">在跟项目总数：{{totalProjects}}</view>
+  </view>
+
+  <view class="card">
+    <view class="stat-header">阶段分布</view>
+    <view class="stage-grid">
+      <view class="stage-cell" wx:for="{{stageStats}}" wx:key="value">
+        <text class="stage-label">{{item.value}}</text>
+        <text class="stage-count">{{item.count}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="stat-header">最近更新</view>
+    <view wx:if="{{recentProjects.length === 0}}" class="empty-state">暂无项目</view>
+    <view wx:else>
+      <view class="recent-item" wx:for="{{recentProjects}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <text>{{item.model}} ({{item.code}})</text>
+        <text class="recent-stage">{{item.currentStage}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+
