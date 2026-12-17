@@ -1,0 +1,86 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">{{isDeliverable ? '准备项详情' : '待办详情'}}</view>
+    
+    <view class="form-item">
+      <text class="form-label">关联阶段</text>
+      <picker bindchange="onStageChange" value="{{stageIndex}}" range="{{stages}}" range-key="label">
+        <view class="picker-display">{{stages[stageIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">{{isDeliverable ? '事项名称' : '事项描述'}}</text>
+      <!-- 修改点：移除 model，使用 bindinput -->
+      <input class="form-input" value="{{formData.name}}" bindinput="onInputChange" data-field="name" placeholder="请输入" />
+    </view>
+    <!-- 隐藏字段，用于保存待办的 title -->
+    <input wx:if="{{!isDeliverable}}" style="display:none;" value="{{formData.title}}" bindinput="onInputChange" data-field="title" />
+
+    <view class="form-item" wx:if="{{isDeliverable}}">
+      <text class="form-label">类型</text>
+      <picker bindchange="onTypeChange" value="{{typeIndex}}" range="{{typeOptions}}">
+        <view class="picker-display">{{typeOptions[typeIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">负责部门</text>
+      <input class="form-input" value="{{formData.dept}}" bindinput="onInputChange" data-field="dept" placeholder="自由填写" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">负责人</text>
+      <input class="form-input" value="{{formData.owner}}" bindinput="onInputChange" data-field="owner" placeholder="自由填写" />
+    </view>
+
+    <view class="form-item" wx:if="{{isDeliverable}}">
+      <text class="form-label">外部对接方</text>
+      <input class="form-input" value="{{formData.externalParty}}" bindinput="onInputChange" data-field="externalParty" placeholder="机构名称及联系方式" />
+    </view>
+
+    <view class="form-item" wx:if="{{!isDeliverable}}">
+      <text class="form-label">优先级</text>
+      <picker bindchange="onPriorityChange" value="{{priorityIndex}}" range="{{priorityOptions}}">
+        <view class="picker-display">{{priorityOptions[priorityIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">{{isDeliverable ? '计划完成' : '截止日期'}}</text>
+      <picker mode="date" value="{{formData.planFinish || formData.dueDate}}" bindchange="onDateChange">
+        <view class="picker-display">{{formData.planFinish || formData.dueDate || '请选择日期'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item" wx:if="{{isDeliverable}}">
+      <text class="form-label">标准周期</text>
+      <input class="form-input" type="digit" value="{{formData.standardDays}}" bindinput="onInputChange" data-field="standardDays" placeholder="天数" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">状态</text>
+      <picker bindchange="onStatusChange" value="{{statusIndex}}" range="{{statusOptions}}">
+        <view class="picker-display">{{statusOptions[statusIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item" wx:if="{{!isDeliverable}}">
+      <text class="form-label">来源</text>
+      <input class="form-input" value="{{formData.source}}" bindinput="onInputChange" data-field="source" placeholder="如某次会议" />
+    </view>
+
+    <view class="form-item form-item-column" wx:if="{{isDeliverable}}">
+      <text class="form-label">依赖说明</text>
+      <!-- textarea 使用 bindblur -->
+      <textarea class="form-textarea" value="{{formData.dependency}}" bindblur="onInputChange" data-field="dependency" placeholder="多行文本"></textarea>
+    </view>
+
+    <view class="form-item form-item-column">
+      <text class="form-label">备注</text>
+      <textarea class="form-textarea" value="{{formData.remark}}" bindblur="onInputChange" data-field="remark" placeholder="多行文本"></textarea>
+    </view>
+
+    <button class="btn-primary" bindtap="onSave">保存</button>
+  </view>
+</view>

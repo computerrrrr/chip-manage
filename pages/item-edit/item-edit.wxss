@@ -1,0 +1,9 @@
+/* 复用 edit.wxss 的表单样式即可 */
+.section-title { font-size: 32rpx; font-weight: bold; margin-bottom: 20rpx; border-left: 8rpx solid #1890FF; padding-left: 15rpx; }
+.form-item { display: flex; align-items: center; margin-bottom: 25rpx; }
+.form-item-column { flex-direction: column; align-items: flex-start; }
+.form-label { width: 160rpx; font-size: 28rpx; color: #333; flex-shrink: 0; }
+.form-input { flex: 1; border: 1rpx solid #ddd; border-radius: 8rpx; padding: 10rpx 15rpx; font-size: 28rpx; background: #fff; }
+.picker-display { border: 1rpx solid #ddd; border-radius: 8rpx; padding: 10rpx 15rpx; font-size: 28rpx; background: #fff; color: #333; flex: 1; }
+.form-textarea { width: 100%; margin-top: 15rpx; border: 1rpx solid #ddd; border-radius: 8rpx; padding: 15rpx; font-size: 28rpx; min-height: 150rpx; background: #fff; }
+.btn-primary { background-color: #1890FF; color: #fff; border-radius: 8rpx; margin-top: 20rpx; }

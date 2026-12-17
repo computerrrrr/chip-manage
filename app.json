@@ -4,7 +4,8 @@
     "pages/list/list",
     "pages/detail/detail",
     "pages/edit/edit",
-    "pages/stage-edit/stage-edit"
+    "pages/stage-edit/stage-edit",
+    "pages/item-edit/item-edit"
   ],
   "window": {
     "backgroundTextStyle": "light",

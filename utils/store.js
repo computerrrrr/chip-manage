@@ -2,6 +2,10 @@ const { STAGES } = require('./constants.js')
 
 const STORAGE_KEY = 'chip_projects'
 
+// --- M3 准备项与待办 ---
+const DELIVERABLES_KEY = 'chip_deliverables'
+const TODOS_KEY = 'chip_todos'
+
 // 初始化数据
 function initData() {
   const projects = wx.getStorageSync(STORAGE_KEY)
@@ -229,6 +233,72 @@ function revertStage(projectId, targetStageCode, reason) {
   return project
 }
 
+// 获取准备项列表
+function getDeliverables(projectId, stageCode) {
+  const list = wx.getStorageSync(DELIVERABLES_KEY) || []
+  return list.filter(item => {
+    if (item.projectId !== projectId) return false
+    if (stageCode && item.stageCode !== stageCode) return false
+    return true
+  })
+}
+
+// 新增/更新准备项
+function saveDeliverable(data) {
+  const list = wx.getStorageSync(DELIVERABLES_KEY) || []
+  if (data.id) {
+    const index = list.findIndex(item => item.id === data.id)
+    if (index !== -1) list[index] = data
+  } else {
+    data.id = 'del_' + Date.now()
+    list.push(data)
+  }
+  wx.setStorageSync(DELIVERABLES_KEY, list)
+}
+
+// 删除准备项
+function deleteDeliverable(id) {
+  let list = wx.getStorageSync(DELIVERABLES_KEY) || []
+  list = list.filter(item => item.id !== id)
+  wx.setStorageSync(DELIVERABLES_KEY, list)
+}
+
+// 获取待办列表
+function getTodos(projectId, stageCode) {
+  const list = wx.getStorageSync(TODOS_KEY) || []
+  return list.filter(item => {
+    if (item.projectId !== projectId) return false
+    if (stageCode && item.stageCode !== stageCode) return false
+    return true
+  })
+}
+
+// 新增/更新待办
+function saveTodo(data) {
+  const list = wx.getStorageSync(TODOS_KEY) || []
+  if (data.id) {
+    const index = list.findIndex(item => item.id === data.id)
+    if (index !== -1) list[index] = data
+  } else {
+    data.id = 'todo_' + Date.now()
+    list.push(data)
+  }
+  wx.setStorageSync(TODOS_KEY, list)
+}
+
+// 删除待办
+function deleteTodo(id) {
+  let list = wx.getStorageSync(TODOS_KEY) || []
+  list = list.filter(item => item.id !== id)
+  wx.setStorageSync(TODOS_KEY, list)
+}
+
+// 检查阶段推进时的未交付准备项
+function checkDeliverablesBeforeAdvance(projectId, stageCode) {
+  const list = getDeliverables(projectId, stageCode)
+  return list.filter(item => item.status !== '已交付' && item.status !== '已取消')
+}
+
 
 module.exports = {
   initData,
@@ -239,5 +309,12 @@ module.exports = {
   deleteProject,
   updateStage,
   advanceStage,
-  revertStage
+  revertStage,
+  getDeliverables,
+  saveDeliverable,
+  deleteDeliverable,
+  getTodos,
+  saveTodo,
+  deleteTodo,
+  checkDeliverablesBeforeAdvance
 }

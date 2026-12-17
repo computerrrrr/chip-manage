@@ -80,12 +80,6 @@
     </view>
   </view>
 
-  <view class="action-btns">
-    <button class="btn-primary" bindtap="goEdit">编辑档案</button>
-    <button class="btn-warn" bindtap="onRevert">回退改版</button>
-    <button class="btn-danger" bindtap="onDelete">删除</button>
-  </view>
-
   <!-- 新增：回退阶段自定义弹窗 -->
   <view class="modal-mask" wx:if="{{showRevertModal}}" bindtap="closeRevertModal">
     <view class="modal-content" catchtap="stopPropagation">
@@ -105,4 +99,75 @@
       <view class="modal-cancel" bindtap="closeRevertModal">取消</view>
     </view>
   </view>
+
+    <!-- 前置准备项 -->
+  <view class="card">
+    <view class="section-header">
+      <view class="section-title">前置准备项</view>
+      <button size="mini" type="primary" bindtap="goAddDeliverable">新增准备项</button>
+    </view>
+    <view wx:if="{{deliverables.length === 0}}" class="empty-state">暂无准备项</view>
+    <view wx:else>
+      <view class="list-item {{item.isOverdue ? 'overdue' : ''}}" wx:for="{{deliverables}}" wx:key="id">
+        <view class="list-header">
+          <text class="list-name">{{item.name}}</text>
+          <text class="list-tag tag-type">{{item.type}}</text>
+        </view>
+        <view class="list-info">
+          <view>负责: {{item.dept || '-'}} / {{item.owner || '-'}}</view>
+          <view wx:if="{{item.externalParty}}">外部: {{item.externalParty}}</view>
+          <view>计划完成: {{item.planFinish || '-'}} {{item.isOverdue ? '(逾期)' : ''}}</view>
+          <view>状态: 
+            <picker class="status-picker" bindchange="onDeliverableStatusChange" data-id="{{item.id}}" range="{{deliverableStatusOptions}}" range-key="value">
+              <text class="status-text tag-{{item.statusClass}}">{{item.status}}</text>
+            </picker>
+          </view>
+        </view>
+        <view class="list-actions">
+          <button size="mini" bindtap="goEditDeliverable" data-id="{{item.id}}">编辑</button>
+          <button size="mini" type="warn" bindtap="onDeleteDeliverable" data-id="{{item.id}}">删除</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 遗留待办 -->
+  <view class="card">
+    <view class="section-header">
+      <view class="section-title">遗留待办</view>
+      <button size="mini" type="primary" bindtap="goAddTodo">新增待办</button>
+    </view>
+    <view wx:if="{{todos.length === 0}}" class="empty-state">暂无待办</view>
+    <view wx:else>
+      <view class="list-item {{item.isOverdue ? 'overdue' : ''}}" wx:for="{{todos}}" wx:key="id">
+        <view class="list-header">
+          <text class="list-name">{{item.title}}</text>
+          <text class="list-tag tag-priority-{{item.priorityClass}}">{{item.priority}}</text>
+        </view>
+        <view class="list-info">
+          <view>负责: {{item.dept || '-'}} / {{item.owner || '-'}}</view>
+          <view>截止: {{item.dueDate || '-'}} {{item.isOverdue ? '(逾期)' : ''}}</view>
+          <view>来源: {{item.source || '-'}}</view>
+          <view>状态: 
+            <picker class="status-picker" bindchange="onTodoStatusChange" data-id="{{item.id}}" range="{{todoStatusOptions}}" range-key="value">
+              <text class="status-text tag-{{item.statusClass}}">{{item.status}}</text>
+            </picker>
+          </view>
+        </view>
+        <view class="list-actions">
+          <button size="mini" bindtap="goEditTodo" data-id="{{item.id}}">编辑</button>
+          <button size="mini" type="warn" bindtap="onDeleteTodo" data-id="{{item.id}}">删除</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+
+  <view class="action-btns">
+    <button class="btn-primary" bindtap="goEdit">编辑档案</button>
+    <button class="btn-warn" bindtap="onRevert">回退改版</button>
+    <button class="btn-danger" bindtap="onDelete">删除</button>
+  </view>
+
+  
 </view>

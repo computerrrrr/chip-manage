@@ -83,11 +83,12 @@
 }
 
 /* 标签状态颜色 - 英文类名 */
-.tag-not-started { background: #ccc; color: #333; }
+/* 复用阶段状态颜色映射 */
+.tag-not-started, .tag-todo { background: #ccc; color: #333; }
 .tag-in-progress { background: #1890FF; }
-.tag-completed { background: #52C41A; }
-.tag-blocked { background: #FF4D4F; }
-.tag-skipped { background: #8c8c8c; }
+.tag-completed, .tag-delivered { background: #52C41A; }
+.tag-blocked, .tag-shelved { background: #8c8c8c; }
+.tag-cancelled { background: #bfbfbf; }
 
 .danger-text {
   color: #FF4D4F;
@@ -104,29 +105,6 @@
 }
 .revision-item:last-child {
   border-bottom: none;
-}
-.btn-warn {
-  background-color: #FAAD14;
-  color: #fff;
-  border-radius: 8rpx;
-}
-.btn-primary {
-  background-color: #1890FF;
-  color: #fff;
-  border-radius: 8rpx;
-}
-.btn-danger {
-  background-color: #FF4D4F;
-  color: #fff;
-  border-radius: 8rpx;
-}
-.action-btns {
-  margin-top: 40rpx;
-  display: flex;
-  gap: 20rpx;
-}
-.action-btns button {
-  flex: 1;
 }
 
 /* 回退阶段自定义弹窗样式 */
@@ -185,4 +163,96 @@
   color: #888;
   font-size: 30rpx;
 }
+
+.btn-warn {
+  background-color: #FAAD14;
+  color: #fff;
+  border-radius: 8rpx;
+}
+.btn-primary {
+  background-color: #1890FF;
+  color: #fff;
+  border-radius: 8rpx;
+}
+.btn-danger {
+  background-color: #FF4D4F;
+  color: #fff;
+  border-radius: 8rpx;
+}
+.action-btns {
+  margin-top: 40rpx;
+  display: flex;
+  gap: 20rpx;
+}
+.action-btns button {
+  flex: 1;
+}
+
+/* 准备项与待办列表样式 */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+.section-header .section-title {
+  margin-bottom: 0;
+}
+.list-item {
+  background: #f9f9f9;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+  border-left: 6rpx solid transparent;
+}
+.list-item.overdue {
+  border-left-color: #FF4D4F;
+  background: #fff1f0;
+}
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+}
+.list-name {
+  font-weight: bold;
+  font-size: 30rpx;
+  flex: 1;
+}
+.list-tag {
+  padding: 2rpx 10rpx;
+  border-radius: 4rpx;
+  font-size: 24rpx;
+  color: #fff;
+}
+.tag-type { background: #888; }
+.tag-priority-high { background: #FF4D4F; }
+.tag-priority-medium { background: #FAAD14; }
+.tag-priority-low { background: #52C41A; }
+
+.list-info {
+  font-size: 26rpx;
+  color: #666;
+}
+.list-info view {
+  margin-bottom: 6rpx;
+}
+.status-picker {
+  display: inline-block;
+}
+.status-text {
+  padding: 2rpx 8rpx;
+  border-radius: 4rpx;
+  color: #fff;
+  font-size: 24rpx;
+}
+
+.list-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 15rpx;
+  justify-content: flex-end;
+}
+
+
 
