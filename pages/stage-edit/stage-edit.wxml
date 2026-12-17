@@ -1,0 +1,62 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">{{stage.stageName}}</view>
+    
+    <view class="form-item">
+      <text class="form-label">负责部门</text>
+      <input class="form-input" model:value="{{stage.dept}}" placeholder="自由填写" />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">负责人</text>
+      <input class="form-input" model:value="{{stage.owner}}" placeholder="内部跟进人" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">计划开始</text>
+      <picker mode="date" value="{{stage.planStart}}" bindchange="onDateChange" data-field="planStart">
+        <view class="picker-display">{{stage.planStart || '请选择日期'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">计划完成</text>
+      <picker mode="date" value="{{stage.planFinish}}" bindchange="onDateChange" data-field="planFinish">
+        <view class="picker-display">{{stage.planFinish || '请选择日期'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">实际开始</text>
+      <picker mode="date" value="{{stage.actualStart}}" bindchange="onDateChange" data-field="actualStart">
+        <view class="picker-display">{{stage.actualStart || '请选择日期'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">实际完成</text>
+      <picker mode="date" value="{{stage.actualFinish}}" bindchange="onDateChange" data-field="actualFinish">
+        <view class="picker-display">{{stage.actualFinish || '请选择日期'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">状态</text>
+      <picker bindchange="onStatusChange" value="{{statusIndex}}" range="{{statusOptions}}" range-key="value">
+        <view class="picker-display">{{stage.status}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item form-item-column">
+      <text class="form-label">前置条件</text>
+      <textarea class="form-textarea" model:value="{{stage.prerequisite}}" placeholder="多行文本"></textarea>
+    </view>
+
+    <view class="form-item form-item-column">
+      <text class="form-label">备注</text>
+      <textarea class="form-textarea" model:value="{{stage.remark}}" placeholder="多行文本"></textarea>
+    </view>
+
+    <button class="btn-primary" bindtap="onSave">保存阶段信息</button>
+  </view>
+</view>

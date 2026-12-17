@@ -3,7 +3,8 @@
     "pages/index/index",
     "pages/list/list",
     "pages/detail/detail",
-    "pages/edit/edit"
+    "pages/edit/edit",
+    "pages/stage-edit/stage-edit"
   ],
   "window": {
     "backgroundTextStyle": "light",

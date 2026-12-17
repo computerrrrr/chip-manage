@@ -30,22 +30,79 @@
     <view class="info-row"><text class="label">更新时间:</text> {{project.updatedAt}}</view>
   </view>
 
-  <!-- 占位区域 -->
-  <view class="card placeholder-card">
-    <view class="section-title">阶段进度</view>
-    <view class="empty-state">本轮暂不实现</view>
+  <!-- 阶段时间轴 -->
+  <view class="card">
+    <view class="section-title">阶段时间轴与分工</view>
+    <view class="timeline">
+      <view class="timeline-item" wx:for="{{project.stages}}" wx:key="stageCode">
+        <view class="timeline-line"></view>
+        <!-- 注意这里使用了 statusClass -->
+        <view class="timeline-dot dot-{{item.statusClass}}"></view>
+        <view class="timeline-content">
+          <view class="stage-header">
+            <text class="stage-name">{{item.stageName}}</text>
+            <!-- 注意这里使用了 statusClass -->
+            <text class="status-tag tag-{{item.statusClass}}">{{item.status}}</text>
+          </view>
+          
+          <view class="stage-info">
+            <view class="info-row"><text class="label">负责部门:</text> {{item.dept || '-'}}</view>
+            <view class="info-row"><text class="label">负责人:</text> {{item.owner || '-'}}</view>
+            <view class="info-row"><text class="label">计划周期:</text> {{item.planStart || '?'}} 至 {{item.planFinish || '?'}}</view>
+            <view class="info-row"><text class="label">实际周期:</text> {{item.actualStart || '?'}} 至 {{item.actualFinish || '?'}}</view>
+            <view class="info-row" wx:if="{{item.planFinish && item.status !== '已完成' && item.status !== '已跳过'}}">
+              <text class="label">时间提醒:</text> 
+              <text class="danger-text">{{item.daysDiff < 0 ? '逾期 ' + (-item.daysDiff) + ' 天' : '距今天 ' + item.daysDiff + ' 天'}}</text>
+            </view>
+            <view class="info-row" wx:if="{{item.prerequisite}}"><text class="label">前置条件:</text> {{item.prerequisite}}</view>
+            <view class="info-row" wx:if="{{item.remark}}"><text class="label">阶段备注:</text> {{item.remark}}</view>
+          </view>
+
+          <view class="stage-actions">
+            <button size="mini" bindtap="onEditStage" data-code="{{item.stageCode}}">编辑阶段</button>
+            <button size="mini" type="primary" wx:if="{{item.stageCode === project.currentStage}}" bindtap="onAdvance">推进下一阶段</button>
+          </view>
+        </view>
+      </view>
+    </view>
   </view>
-  
-  <view class="card placeholder-card">
-    <view class="section-title">准备项与待办</view>
-    <view class="empty-state">本轮暂不实现</view>
+
+  <!-- 改版记录 -->
+  <view class="card">
+    <view class="section-title">改版/回退记录</view>
+    <view wx:if="{{project.revisions.length === 0}}" class="empty-state">暂无改版记录</view>
+    <view wx:else>
+      <view class="revision-item" wx:for="{{project.revisions}}" wx:key="id">
+        <view class="info-row"><text class="label">时间:</text> {{item.time}}</view>
+        <view class="info-row"><text class="label">回退动作:</text> {{item.fromStageCode}} -> {{item.toStageCode}}</view>
+        <view class="info-row"><text class="label">原因:</text> {{item.reason}}</view>
+      </view>
+    </view>
   </view>
 
   <view class="action-btns">
     <button class="btn-primary" bindtap="goEdit">编辑档案</button>
+    <button class="btn-warn" bindtap="onRevert">回退改版</button>
     <button class="btn-danger" bindtap="onDelete">删除</button>
   </view>
+
+  <!-- 新增：回退阶段自定义弹窗 -->
+  <view class="modal-mask" wx:if="{{showRevertModal}}" bindtap="closeRevertModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-title">请选择回退目标阶段</view>
+      <scroll-view scroll-y class="modal-list">
+        <view 
+          class="modal-item {{item.value === project.currentStage ? 'disabled' : ''}}" 
+          wx:for="{{stages}}" 
+          wx:key="value" 
+          bindtap="selectRevertStage" 
+          data-code="{{item.value}}"
+        >
+          {{item.label}}
+          <text wx:if="{{item.value === project.currentStage}}" class="current-tag">当前</text>
+        </view>
+      </scroll-view>
+      <view class="modal-cancel" bindtap="closeRevertModal">取消</view>
+    </view>
+  </view>
 </view>
-
-
-

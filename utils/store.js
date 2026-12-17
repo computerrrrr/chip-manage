@@ -7,7 +7,7 @@ function initData() {
   const projects = wx.getStorageSync(STORAGE_KEY)
   if (!projects) {
     const sampleData = [
-      {
+     {
         id: 'proj_demo_1',
         model: 'X100',
         code: 'Eagle',
@@ -23,7 +23,9 @@ function initData() {
         currentStage: 'S3',
         remark: '示例数据，可删除',
         createdAt: '2023-10-01',
-        updatedAt: '2023-10-25'
+        updatedAt: '2023-10-25',
+        stages: initStagesSkeleton('S3'),
+        revisions: []
       },
       {
         id: 'proj_demo_2',
@@ -41,11 +43,47 @@ function initData() {
         currentStage: 'S7',
         remark: '示例数据，可删除',
         createdAt: '2023-09-15',
-        updatedAt: '2023-10-20'
+        updatedAt: '2023-10-20',
+        stages: initStagesSkeleton('S7'),
+        revisions: []
       }
     ]
     wx.setStorageSync(STORAGE_KEY, sampleData)
+  }else {
+    // 兼容已有项目：补充缺失的 stages 和 revisions
+    let needsUpdate = false
+    projects.forEach(p => {
+      if (!p.stages || p.stages.length === 0) {
+        p.stages = initStagesSkeleton(p.currentStage || 'S1')
+        needsUpdate = true
+      }
+      if (!p.revisions) {
+        p.revisions = []
+        needsUpdate = true
+      }
+    })
+    if (needsUpdate) wx.setStorageSync(STORAGE_KEY, projects)
   }
+}
+
+// 生成12阶段骨架
+function initStagesSkeleton(currentStageCode) {
+  return STAGES.map(s => {
+    const status = s.value === currentStageCode ? '进行中' : '未开始'
+    return {
+      stageCode: s.value,
+      stageName: s.label,
+      dept: '',
+      owner: '',
+      planStart: '',
+      planFinish: '',
+      actualStart: status === '进行中' ? new Date().toISOString().slice(0, 10) : '',
+      actualFinish: '',
+      status: status,
+      prerequisite: '',
+      remark: ''
+    }
+  })
 }
 
 // 获取所有项目
@@ -98,11 +136,108 @@ function deleteProject(id) {
   wx.setStorageSync(STORAGE_KEY, projects)
 }
 
+// 更新单个阶段信息
+function updateStage(projectId, stageCode, stageData) {
+  const projects = getProjects()
+  const index = projects.findIndex(p => p.id === projectId)
+  if (index !== -1) {
+    const stageIndex = projects[index].stages.findIndex(s => s.stageCode === stageCode)
+    if (stageIndex !== -1) {
+      projects[index].stages[stageIndex] = { ...projects[index].stages[stageIndex], ...stageData }
+      projects[index].updatedAt = new Date().toISOString().slice(0, 10)
+      wx.setStorageSync(STORAGE_KEY, projects)
+      return projects[index]
+    }
+  }
+  return null
+}
+
+// 推进下一阶段
+function advanceStage(projectId) {
+  const projects = getProjects()
+  const index = projects.findIndex(p => p.id === projectId)
+  if (index === -1) return null
+
+  const project = projects[index]
+  const currentStageCode = project.currentStage
+  const currentStageIndex = project.stages.findIndex(s => s.stageCode === currentStageCode)
+  
+  if (currentStageIndex === -1 || currentStageIndex === project.stages.length - 1) return project
+
+  const today = new Date().toISOString().slice(0, 10)
+  
+  // 当前阶段完成
+  project.stages[currentStageIndex].status = '已完成'
+  project.stages[currentStageIndex].actualFinish = today
+  
+  // 下一阶段进行中
+  const nextStage = project.stages[currentStageIndex + 1]
+  nextStage.status = '进行中'
+  nextStage.actualStart = today
+  
+  // 更新项目当前阶段
+  project.currentStage = nextStage.stageCode
+  project.updatedAt = today
+
+  wx.setStorageSync(STORAGE_KEY, projects)
+  return project
+}
+
+// 回退改版
+function revertStage(projectId, targetStageCode, reason) {
+  const projects = getProjects()
+  const index = projects.findIndex(p => p.id === projectId)
+  if (index === -1) return null
+
+  const project = projects[index]
+  const fromStageCode = project.currentStage
+  if (fromStageCode === targetStageCode) return project
+
+  const targetIndex = project.stages.findIndex(s => s.stageCode === targetStageCode)
+  const fromIndex = project.stages.findIndex(s => s.stageCode === fromStageCode)
+
+  if (targetIndex === -1 || fromIndex === -1) return project
+
+  const today = new Date().toISOString().slice(0, 10)
+
+  // 目标阶段及之后的阶段重置
+  for (let i = targetIndex; i <= fromIndex; i++) {
+    if (i === targetIndex) {
+      project.stages[i].status = '进行中'
+      project.stages[i].actualStart = today
+      project.stages[i].actualFinish = ''
+    } else {
+      project.stages[i].status = '未开始'
+      project.stages[i].actualStart = ''
+      project.stages[i].actualFinish = ''
+    }
+  }
+
+  // 记录改版
+  project.revisions.unshift({
+    id: 'rev_' + Date.now(),
+    time: today,
+    fromStageCode: fromStageCode,
+    toStageCode: targetStageCode,
+    reason: reason
+  })
+
+  project.currentStage = targetStageCode
+  project.updatedAt = today
+
+  wx.setStorageSync(STORAGE_KEY, projects)
+  return project
+}
+
+
 module.exports = {
   initData,
   getProjects,
   getProjectById,
   addProject,
   updateProject,
-  deleteProject
+  deleteProject,
+  updateStage,
+  advanceStage,
+  revertStage
 }

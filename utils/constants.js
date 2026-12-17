@@ -14,6 +14,16 @@ const STAGES = [
   { value: 'S12', label: 'S12 量产' }
 ];
 
+// 阶段状态枚举
+const STAGE_STATUS = [
+  { value: '未开始', label: '未开始' },
+  { value: '进行中', label: '进行中' },
+  { value: '已完成', label: '已完成' },
+  { value: '阻塞', label: '阻塞' },
+  { value: '已跳过', label: '已跳过' }
+];
+
 module.exports = {
-  STAGES
+  STAGES,
+  STAGE_STATUS
 }

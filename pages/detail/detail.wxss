@@ -1,3 +1,4 @@
+/* pages/detail/detail.wxss */
 .section-title {
   font-size: 32rpx;
   font-weight: bold;
@@ -15,9 +16,109 @@
   color: #888;
   flex-shrink: 0;
 }
-.placeholder-card {
+.empty-state {
+  text-align: center;
+  padding: 40rpx 0;
+  color: #999;
+}
+
+/* 时间轴样式 */
+.timeline {
+  padding-left: 10rpx;
+}
+.timeline-item {
+  position: relative;
+  padding-bottom: 40rpx;
+  padding-left: 40rpx;
+}
+.timeline-line {
+  position: absolute;
+  left: 14rpx;
+  top: 20rpx;
+  bottom: -10rpx;
+  width: 2rpx;
+  background: #ddd;
+}
+.timeline-item:last-child .timeline-line {
+  display: none;
+}
+.timeline-dot {
+  position: absolute;
+  left: 6rpx;
+  top: 10rpx;
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  background: #ccc;
+  border: 4rpx solid #fff;
+  z-index: 1;
+}
+
+/* 圆点状态颜色 - 英文类名 */
+.dot-not-started { background: #ccc; }
+.dot-in-progress { background: #1890FF; }
+.dot-completed { background: #52C41A; }
+.dot-blocked { background: #FF4D4F; }
+.dot-skipped { background: #8c8c8c; }
+
+.timeline-content {
   background: #f9f9f9;
-  border: 1rpx dashed #ddd;
+  padding: 20rpx;
+  border-radius: 8rpx;
+}
+.stage-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15rpx;
+}
+.stage-name {
+  font-weight: bold;
+  font-size: 30rpx;
+}
+.status-tag {
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+  font-size: 24rpx;
+  color: #fff;
+}
+
+/* 标签状态颜色 - 英文类名 */
+.tag-not-started { background: #ccc; color: #333; }
+.tag-in-progress { background: #1890FF; }
+.tag-completed { background: #52C41A; }
+.tag-blocked { background: #FF4D4F; }
+.tag-skipped { background: #8c8c8c; }
+
+.danger-text {
+  color: #FF4D4F;
+  font-weight: bold;
+}
+.stage-actions {
+  margin-top: 20rpx;
+  display: flex;
+  gap: 20rpx;
+}
+.revision-item {
+  border-bottom: 1rpx solid #eee;
+  padding: 20rpx 0;
+}
+.revision-item:last-child {
+  border-bottom: none;
+}
+.btn-warn {
+  background-color: #FAAD14;
+  color: #fff;
+  border-radius: 8rpx;
+}
+.btn-primary {
+  background-color: #1890FF;
+  color: #fff;
+  border-radius: 8rpx;
+}
+.btn-danger {
+  background-color: #FF4D4F;
+  color: #fff;
+  border-radius: 8rpx;
 }
 .action-btns {
   margin-top: 40rpx;
@@ -27,3 +128,61 @@
 .action-btns button {
   flex: 1;
 }
+
+/* 回退阶段自定义弹窗样式 */
+/* 修改 .modal-list 的样式，确保有高度 */
+.modal-list {
+  height: 600rpx; /* 必须给 scroll-view 一个明确的高度，内容多时才会滚动 */
+}
+
+/* 保持其他弹窗样式不变 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-content {
+  background: #fff;
+  width: 80%;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+.modal-title {
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: bold;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+.modal-item {
+  padding: 25rpx 30rpx;
+  font-size: 28rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-item.disabled {
+  color: #ccc;
+}
+.current-tag {
+  font-size: 24rpx;
+  background: #eee;
+  color: #888;
+  padding: 2rpx 10rpx;
+  border-radius: 4rpx;
+}
+.modal-cancel {
+  text-align: center;
+  padding: 25rpx 0;
+  color: #888;
+  font-size: 30rpx;
+}
+
